@@ -1,0 +1,11 @@
+# MCP servers
+mcp<2
+fastmcp<4
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+langsmith
+sentence-transformers
+faiss-cpu
+pypdf
+python-dotenv

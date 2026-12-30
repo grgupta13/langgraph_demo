@@ -1,0 +1,50 @@
+services:
+  rag-mcp:
+    build: ./mcp_servers
+    command: python mcp_servers/rag_server.py
+    env_file: .env
+    environment:
+      MCP_HOST: 0.0.0.0
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data                          # uploads and FAISS index
+      - ./model-cache:/root/.cache/huggingface    # embedding model
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 2)"]
+      interval: 10s
+      retries: 6
+      start_period: 10m                         # first start downloads the model
+    restart: unless-stopped
+
+  arithmetic-mcp:
+    build: ./mcp_servers
+    command: python mcp_servers/arithmetic_server.py
+    environment:
+      MCP_HOST: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8001), 2)"]
+      interval: 10s
+      retries: 6
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      RAG_MCP_URL: http://rag-mcp:8000/mcp
+      MATHS_MCP_URL: http://arithmetic-mcp:8001/mcp
+    ports:
+      - "127.0.0.1:8501:8501"                   # only this computer can open it
+    volumes:
+      - ./data:/data
+    depends_on:
+      rag-mcp:
+        condition: service_healthy
+      arithmetic-mcp:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  model-cache:
