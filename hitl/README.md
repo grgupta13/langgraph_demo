@@ -42,13 +42,13 @@ Type `Buy 50 shares of Apple`, change the quantity if you like, then choose **Ap
 ## Run in the terminal
 
 ```bat
-docker compose run --rm backend
+docker compose run --rm hitl_langgraph_backend
 ```
 
 Use a new conversation ID with:
 
 ```bat
-docker compose run --rm -e THREAD_ID=trade-2 backend
+docker compose run --rm -e THREAD_ID=trade-2 hitl_langgraph_backend
 ```
 
 ## Run without Docker
