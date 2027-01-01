@@ -17,4 +17,3 @@ services:
       - .:/app
     env_file: .env
     command: sh -c "pip install . && bash" 
-    profiles: ["backend"]
