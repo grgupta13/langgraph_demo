@@ -1,6 +1,10 @@
 .env
+*.env
 .venv/
 data/
 __pycache__/
 model-cache
 data
+*/build/
+*.egg-info
+chatbot_state*
